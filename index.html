@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="AI Prompt Gratis — katalog prompt AI Bahasa Indonesia untuk foto dan video. Ditulis jelas, ada cara pakai, tinggal salin. Gratis, tanpa daftar." />
+    <meta name="description" id="meta-desc" content="AI Prompt Gratis — katalog prompt AI Bahasa Indonesia untuk foto dan video. Ditulis jelas, ada cara pakai, tinggal salin. Gratis, tanpa daftar." />
     <link rel="icon" href="data:," />
     <title>AI Prompt Gratis — Prompt AI Siap Salin untuk Foto &amp; Video</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -102,6 +102,19 @@
       .btn-ghost:hover{border-color:var(--ink-3)}
       .btn-sm{min-height:38px;padding:0 14px;font-size:13.5px;border-radius:9px}
       @media (max-width:760px){.topnav{display:none}}
+      .lang-switch{
+        display:inline-flex;align-items:center;gap:2px;flex:none;
+        border:1px solid var(--line-strong);border-radius:999px;padding:3px;background:var(--surface);
+      }
+      .lang-switch button{
+        font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.04em;
+        border:0;background:transparent;color:var(--ink-3);cursor:pointer;
+        border-radius:999px;padding:0 11px;min-height:30px;line-height:1;
+        transition:background .15s ease,color .15s ease;
+      }
+      .lang-switch button:hover{color:var(--ink)}
+      .lang-switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+      @media (max-width:480px){.topbar-in{gap:12px}.lang-switch button{padding:0 9px}}
 
       /* ---------- Hero ---------- */
       .hero{padding:72px 0 64px}
@@ -309,14 +322,18 @@
     <header class="topbar">
       <div class="wrap topbar-in">
         <a class="wordmark" href="#atas">AI Prompt <span>Gratis</span></a>
-        <nav class="topnav" aria-label="Navigasi utama">
-          <a href="#katalog">Katalog</a>
-          <a href="#cara-pakai">Cara Pakai</a>
-          <a href="#faq">Tanya Jawab</a>
+        <nav class="topnav" id="topnav" aria-label="Navigasi utama">
+          <a href="#katalog" data-i18n="navCatalog">Katalog</a>
+          <a href="#cara-pakai" data-i18n="navHow">Cara Pakai</a>
+          <a href="#faq" data-i18n="navFaq">Tanya Jawab</a>
         </nav>
         <div class="spacer"></div>
+        <div class="lang-switch" role="group" id="lang-switch" aria-label="Bahasa / Language">
+          <button type="button" id="lang-id" aria-pressed="true">ID</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
         <a class="btn btn-accent btn-sm" href="https://promptgratisai.blogspot.com" target="_blank" rel="noopener">
-          Buka Blog
+          <span data-i18n="openBlog">Buka Blog</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
         </a>
       </div>
@@ -327,35 +344,35 @@
       <div class="hero">
         <div class="wrap hero-grid">
           <div>
-            <span class="eyebrow"><i></i>Blog prompt AI · Bahasa Indonesia</span>
-            <h1>Prompt AI yang dicari orang, tinggal <em>salin.</em></h1>
-            <p class="lede">Kumpulan prompt siap pakai untuk foto dan video AI — foto viral, produk, anime, sampai video text-to-video. Setiap artikel berisi prompt yang ditulis jelas, lengkap dengan cara pakai dan contoh hasil. Tanpa jargon, tanpa putar-putar.</p>
+            <span class="eyebrow"><i></i><span data-i18n="eyebrow">Blog prompt AI · Bahasa Indonesia</span></span>
+            <h1 data-i18n-html="heroTitle">Prompt AI yang dicari orang, tinggal <em>salin.</em></h1>
+            <p class="lede" data-i18n="lede">Kumpulan prompt siap pakai untuk foto dan video AI — foto viral, produk, anime, sampai video text-to-video. Setiap artikel berisi prompt yang ditulis jelas, lengkap dengan cara pakai dan contoh hasil. Tanpa jargon, tanpa putar-putar.</p>
             <div class="hero-cta">
               <a class="btn btn-accent" href="#katalog">
-                Lihat Katalog Artikel
+                <span data-i18n="ctaCatalog">Lihat Katalog Artikel</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M6 14l6 6 6-6"/></svg>
               </a>
-              <a class="btn btn-ghost" href="https://promptgratisai.blogspot.com/2026/12/foto-viral-75-prompt.html" target="_blank" rel="noopener">Mulai dari Foto Viral</a>
+              <a class="btn btn-ghost" href="https://promptgratisai.blogspot.com/2026/12/foto-viral-75-prompt.html" target="_blank" rel="noopener" data-i18n="ctaViral">Mulai dari Foto Viral</a>
             </div>
-            <p class="hero-note">Semua artikel bisa dibaca dan promptnya disalin tanpa biaya, tanpa membuat akun.</p>
+            <p class="hero-note" data-i18n="heroNote">Semua artikel bisa dibaca dan promptnya disalin tanpa biaya, tanpa membuat akun.</p>
             <div class="stats">
-              <div class="stat"><b class="tnum">20</b><span>artikel tayang per 8 Desember 2026</span></div>
-              <div class="stat"><b class="tnum">19</b><span>kategori foto &amp; video AI</span></div>
-              <div class="stat"><b>Rp0</b><span>biaya akses — tidak ada paywall</span></div>
+              <div class="stat"><b class="tnum">20</b><span data-i18n="stat1">artikel tayang per 8 Desember 2026</span></div>
+              <div class="stat"><b class="tnum">19</b><span data-i18n="stat2">kategori foto &amp; video AI</span></div>
+              <div class="stat"><b>Rp0</b><span data-i18n="stat3">biaya akses — tidak ada paywall</span></div>
             </div>
           </div>
 
           <!-- Pratinjau prompt asli -->
-          <div class="panel" aria-label="Pratinjau prompt dari artikel asli">
+          <div class="panel" id="panel" aria-label="Pratinjau prompt dari artikel asli">
             <div class="panel-head">
               <span class="dot" aria-hidden="true"></span>
-              <strong>Pratinjau prompt</strong>
-              <span>Diambil utuh dari artikel aslinya</span>
+              <strong data-i18n="panelTitle">Pratinjau prompt</strong>
+              <span data-i18n="panelNote">Diambil utuh dari artikel aslinya</span>
             </div>
-            <div class="tabs" role="tablist" aria-label="Pilih contoh prompt">
-              <button class="tab" role="tab" id="tab-grinch" aria-selected="true" aria-controls="prompt-view" data-prompt="grinch">Foto Grinch</button>
-              <button class="tab" role="tab" id="tab-viral" aria-selected="false" aria-controls="prompt-view" data-prompt="viral" tabindex="-1">Foto Viral</button>
-              <button class="tab" role="tab" id="tab-video" aria-selected="false" aria-controls="prompt-view" data-prompt="video" tabindex="-1">Video AI</button>
+            <div class="tabs" role="tablist" id="tabs" aria-label="Pilih contoh prompt">
+              <button class="tab" role="tab" id="tab-grinch" aria-selected="true" aria-controls="prompt-view" data-prompt="grinch" data-i18n="tabGrinch">Foto Grinch</button>
+              <button class="tab" role="tab" id="tab-viral" aria-selected="false" aria-controls="prompt-view" data-prompt="viral" tabindex="-1" data-i18n="tabViral">Foto Viral</button>
+              <button class="tab" role="tab" id="tab-video" aria-selected="false" aria-controls="prompt-view" data-prompt="video" tabindex="-1" data-i18n="tabVideo">Video AI</button>
             </div>
             <div class="panel-body">
               <p class="prompt-title" id="prompt-title">Prompt 1 — Selfie bareng Grinch di ruang tamu</p>
@@ -364,12 +381,12 @@
               </div>
             </div>
             <div class="panel-foot">
-              <p class="src" style="margin:0">Sumber: <a id="prompt-source" href="https://promptgratisai.blogspot.com/2026/12/foto-grinch-ai-viral-natal-2026.html" target="_blank" rel="noopener">Foto Grinch AI Viral Natal 2026</a></p>
+              <p class="src" style="margin:0"><span data-i18n="sourceLabel">Sumber:</span> <a id="prompt-source" href="https://promptgratisai.blogspot.com/2026/12/foto-grinch-ai-viral-natal-2026.html" target="_blank" rel="noopener">Foto Grinch AI Viral Natal 2026</a></p>
               <div class="copy-wrap">
-                <span class="copy-status" id="copy-status" role="status" aria-live="polite">Tersalin</span>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite" data-i18n="copied">Tersalin</span>
                 <button class="btn btn-accent btn-sm" id="copy-btn" type="button">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  Salin Prompt
+                  <span data-i18n="copyBtn">Salin Prompt</span>
                 </button>
               </div>
             </div>
@@ -383,8 +400,8 @@
       <section id="katalog" aria-labelledby="katalog-h">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="katalog-h">Indeks artikel</h2>
-            <p>Seluruh artikel yang sudah tayang di blog, urut dari yang terbaru. Klik judul untuk membuka artikel dan menyalin promptnya.</p>
+            <h2 id="katalog-h" data-i18n="catalogTitle">Indeks artikel</h2>
+            <p data-i18n="catalogDesc">Seluruh artikel yang sudah tayang di blog, urut dari yang terbaru. Klik judul untuk membuka artikel dan menyalin promptnya.</p>
           </div>
 
           <div class="catalog-tools">
@@ -392,136 +409,136 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
               <input type="search" id="search" placeholder="Cari kategori — misalnya “anime”, “produk”, “video”…" aria-label="Cari artikel" />
             </label>
-            <div class="chips" role="group" aria-label="Saring berdasarkan tipe">
-              <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua <span class="tnum">· 20</span></button>
-              <button class="chip" type="button" data-filter="foto" aria-pressed="false">Foto <span class="tnum">· 18</span></button>
-              <button class="chip" type="button" data-filter="video" aria-pressed="false">Video <span class="tnum">· 2</span></button>
+            <div class="chips" role="group" id="chips" aria-label="Saring berdasarkan tipe">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true"><span data-i18n="filterAll">Semua</span> <span class="tnum">· 20</span></button>
+              <button class="chip" type="button" data-filter="foto" aria-pressed="false"><span data-i18n="filterPhoto">Foto</span> <span class="tnum">· 18</span></button>
+              <button class="chip" type="button" data-filter="video" aria-pressed="false"><span data-i18n="filterVideo">Video</span> <span class="tnum">· 2</span></button>
             </div>
           </div>
           <p class="catalog-meta tnum" id="catalog-meta" role="status" aria-live="polite">Menampilkan 20 dari 20 artikel</p>
 
           <div class="catalog" id="catalog-list">
-            <a class="row" data-type="video" data-search="hyperlapse timelapse vertikal video" href="https://promptgratisai.blogspot.com/2026/12/hyperlapse-15-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="video" data-search="hyperlapse timelapse vertikal video vertical hyperlapse timelapse video" href="https://promptgratisai.blogspot.com/2026/12/hyperlapse-15-prompt.html" target="_blank" rel="noopener">
               <span class="no">01</span>
-              <span class="t"><b>Hyperlapse</b><span>15 Prompt Hyperlapse &amp; Time-lapse Vertikal</span></span>
+              <span class="t"><b data-en="Hyperlapse">Hyperlapse</b><span data-en="15 Vertical Hyperlapse &amp; Time-lapse Prompts">15 Prompt Hyperlapse &amp; Time-lapse Vertikal</span></span>
               <span class="tag video">Video</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="video" data-search="video ai text to video veo sora kling" href="https://promptgratisai.blogspot.com/2026/12/video-ai-80-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="video" data-search="video ai text to video veo sora kling ai video text to video veo sora kling" href="https://promptgratisai.blogspot.com/2026/12/video-ai-80-prompt.html" target="_blank" rel="noopener">
               <span class="no">02</span>
-              <span class="t"><b>Video AI</b><span>80 Prompt Text-to-Video Veo, Sora &amp; Kling</span></span>
+              <span class="t"><b data-en="AI Video">Video AI</b><span data-en="80 Text-to-Video Prompts for Veo, Sora &amp; Kling">80 Prompt Text-to-Video Veo, Sora &amp; Kling</span></span>
               <span class="tag video">Video</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto musiman momen natal lebaran ulang tahun" href="https://promptgratisai.blogspot.com/2026/12/foto-musiman-momen-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto musiman momen natal lebaran ulang tahun seasonal occasion christmas eid birthday photos" href="https://promptgratisai.blogspot.com/2026/12/foto-musiman-momen-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">03</span>
-              <span class="t"><b>Foto Musiman &amp; Momen</b><span>50 Prompt Natal, Lebaran &amp; Ulang Tahun</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Seasonal &amp; Occasion Photos">Foto Musiman &amp; Momen</b><span data-en="50 Prompts for Christmas, Eid &amp; Birthdays">50 Prompt Natal, Lebaran &amp; Ulang Tahun</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto profil selfie wa profesional" href="https://promptgratisai.blogspot.com/2026/12/foto-profil-selfie-ai-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto profil selfie wa profesional profile selfie whatsapp professional photo" href="https://promptgratisai.blogspot.com/2026/12/foto-profil-selfie-ai-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">04</span>
-              <span class="t"><b>Foto Profil &amp; Selfie AI</b><span>50 Prompt Foto Profil WA &amp; Profesional</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="AI Profile Photos &amp; Selfies">Foto Profil &amp; Selfie AI</b><span data-en="50 Prompts for WhatsApp &amp; Professional Profile Photos">50 Prompt Foto Profil WA &amp; Profesional</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto 80an retro jadul vintage" href="https://promptgratisai.blogspot.com/2026/12/foto-80an-retro-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto 80an retro jadul vintage 80s retro vintage old school photos" href="https://promptgratisai.blogspot.com/2026/12/foto-80an-retro-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">05</span>
-              <span class="t"><b>Foto 80an &amp; Retro</b><span>50 Prompt Foto Jadul Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="80s &amp; Retro Photos">Foto 80an &amp; Retro</b><span data-en="50 Ready-to-Use Vintage Photo Prompts">50 Prompt Foto Jadul Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto olahraga aksi sepak bola gym" href="https://promptgratisai.blogspot.com/2026/12/foto-olahraga-aksi-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto olahraga aksi sepak bola gym sports action football soccer gym photo" href="https://promptgratisai.blogspot.com/2026/12/foto-olahraga-aksi-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">06</span>
-              <span class="t"><b>Foto Olahraga &amp; Aksi</b><span>50 Prompt Foto Sepak Bola &amp; Gym AI</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Sports &amp; Action Photos">Foto Olahraga &amp; Aksi</b><span data-en="50 AI Prompts for Football &amp; Gym Photos">50 Prompt Foto Sepak Bola &amp; Gym AI</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto arsitektur bangunan gedung" href="https://promptgratisai.blogspot.com/2026/12/foto-arsitektur-bangunan-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto arsitektur bangunan gedung architecture building photo" href="https://promptgratisai.blogspot.com/2026/12/foto-arsitektur-bangunan-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">07</span>
-              <span class="t"><b>Foto Arsitektur &amp; Bangunan</b><span>50 Prompt Foto Gedung AI Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Architecture &amp; Building Photos">Foto Arsitektur &amp; Bangunan</b><span data-en="50 Ready-to-Use AI Building Photo Prompts">50 Prompt Foto Gedung AI Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto alam landscape gunung pantai" href="https://promptgratisai.blogspot.com/2026/12/foto-alam-landscape-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto alam landscape gunung pantai nature landscape mountain beach photo" href="https://promptgratisai.blogspot.com/2026/12/foto-alam-landscape-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">08</span>
-              <span class="t"><b>Foto Alam &amp; Landscape</b><span>50 Prompt Foto Gunung &amp; Pantai AI</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Nature &amp; Landscape Photos">Foto Alam &amp; Landscape</b><span data-en="50 AI Prompts for Mountain &amp; Beach Photos">50 Prompt Foto Gunung &amp; Pantai AI</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto interior rumah desain ruangan" href="https://promptgratisai.blogspot.com/2026/12/foto-interior-rumah-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto interior rumah desain ruangan interior home room design photo" href="https://promptgratisai.blogspot.com/2026/12/foto-interior-rumah-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">09</span>
-              <span class="t"><b>Foto Interior &amp; Rumah</b><span>50 Prompt Desain Interior AI Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Interior &amp; Home Photos">Foto Interior &amp; Rumah</b><span data-en="50 Ready-to-Use AI Interior Design Prompts">50 Prompt Desain Interior AI Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto makanan kuliner food" href="https://promptgratisai.blogspot.com/2026/12/foto-makanan-kuliner-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto makanan kuliner food food culinary photo" href="https://promptgratisai.blogspot.com/2026/12/foto-makanan-kuliner-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">10</span>
-              <span class="t"><b>Foto Makanan &amp; Kuliner</b><span>50 Prompt Foto Makanan Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Food &amp; Culinary Photos">Foto Makanan &amp; Kuliner</b><span data-en="50 Ready-to-Use Food Photo Prompts">50 Prompt Foto Makanan Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto transformasi ganti gaya rambut makeup" href="https://promptgratisai.blogspot.com/2026/12/foto-transformasi-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto transformasi ganti gaya rambut makeup transformation hairstyle makeup change photo" href="https://promptgratisai.blogspot.com/2026/12/foto-transformasi-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">11</span>
-              <span class="t"><b>Foto Transformasi</b><span>50 Prompt Ganti Gaya Rambut &amp; Makeup AI</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Transformation Photos">Foto Transformasi</b><span data-en="50 AI Prompts to Change Hairstyle &amp; Makeup">50 Prompt Ganti Gaya Rambut &amp; Makeup AI</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="couple keluarga prewedding pasangan" href="https://promptgratisai.blogspot.com/2026/12/couple-keluarga-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="couple keluarga prewedding pasangan couple family prewedding photo" href="https://promptgratisai.blogspot.com/2026/12/couple-keluarga-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">12</span>
-              <span class="t"><b>Couple &amp; Keluarga</b><span>50 Prompt Foto Prewedding &amp; Keluarga</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Couples &amp; Family">Couple &amp; Keluarga</b><span data-en="50 Prompts for Prewedding &amp; Family Photos">50 Prompt Foto Prewedding &amp; Keluarga</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto estetik analog film vintage" href="https://promptgratisai.blogspot.com/2026/12/foto-estetik-analog-film-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto estetik analog film vintage aesthetic analog film vintage photo" href="https://promptgratisai.blogspot.com/2026/12/foto-estetik-analog-film-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">13</span>
-              <span class="t"><b>Foto Estetik Analog &amp; Film</b><span>50 Prompt Foto Vintage Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Aesthetic Analog &amp; Film Photos">Foto Estetik Analog &amp; Film</b><span data-en="50 Ready-to-Use Vintage Photo Prompts">50 Prompt Foto Vintage Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto liburan musiman travel wisata" href="https://promptgratisai.blogspot.com/2026/12/foto-liburan-musiman-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto liburan musiman travel wisata vacation holiday travel seasonal photo" href="https://promptgratisai.blogspot.com/2026/12/foto-liburan-musiman-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">14</span>
-              <span class="t"><b>Foto Liburan &amp; Musiman</b><span>50 Prompt Foto Liburan Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Vacation &amp; Seasonal Photos">Foto Liburan &amp; Musiman</b><span data-en="50 Ready-to-Use Vacation Photo Prompts">50 Prompt Foto Liburan Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="hewan meme lucu kucing anjing" href="https://promptgratisai.blogspot.com/2026/12/hewan-meme-lucu-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="hewan meme lucu kucing anjing animal pet cat dog funny meme photo" href="https://promptgratisai.blogspot.com/2026/12/hewan-meme-lucu-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">15</span>
-              <span class="t"><b>Hewan &amp; Meme Lucu</b><span>50 Prompt Hewan AI Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Animals &amp; Funny Memes">Hewan &amp; Meme Lucu</b><span data-en="50 Ready-to-Use AI Animal Prompts">50 Prompt Hewan AI Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="cyberpunk neon malam kota" href="https://promptgratisai.blogspot.com/2026/12/cyberpunk-neon-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="cyberpunk neon malam kota cyberpunk neon night city photo" href="https://promptgratisai.blogspot.com/2026/12/cyberpunk-neon-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">16</span>
-              <span class="t"><b>Cyberpunk &amp; Neon</b><span>50 Prompt Foto Neon Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Cyberpunk &amp; Neon">Cyberpunk &amp; Neon</b><span data-en="50 Ready-to-Use Neon Photo Prompts">50 Prompt Foto Neon Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="anime ghibli kartun" href="https://promptgratisai.blogspot.com/2026/12/anime-ghibli-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="anime ghibli kartun anime ghibli cartoon photo" href="https://promptgratisai.blogspot.com/2026/12/anime-ghibli-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">17</span>
-              <span class="t"><b>Anime &amp; Ghibli</b><span>50 Prompt Foto Jadi Anime Siap Pakai</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Anime &amp; Ghibli">Anime &amp; Ghibli</b><span data-en="50 Ready-to-Use Anime-Style Photo Prompts">50 Prompt Foto Jadi Anime Siap Pakai</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto produk iklan jualan umkm" href="https://promptgratisai.blogspot.com/2026/12/foto-produk-iklan-50-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto produk iklan jualan umkm product advertising commercial photo" href="https://promptgratisai.blogspot.com/2026/12/foto-produk-iklan-50-prompt.html" target="_blank" rel="noopener">
               <span class="no">18</span>
-              <span class="t"><b>Foto Produk &amp; Iklan</b><span>50 Prompt Foto Produk Siap Jualan</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Product &amp; Ad Photos">Foto Produk &amp; Iklan</b><span data-en="50 Product Photo Prompts, Ready to Sell">50 Prompt Foto Produk Siap Jualan</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto viral wajah tetap sama sinematik" href="https://promptgratisai.blogspot.com/2026/12/foto-viral-75-prompt.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto viral wajah tetap sama sinematik viral photo face cinematic" href="https://promptgratisai.blogspot.com/2026/12/foto-viral-75-prompt.html" target="_blank" rel="noopener">
               <span class="no">19</span>
-              <span class="t"><b>Foto Viral</b><span>75 Prompt Foto AI Siap Pakai — Tetap Mirip Wajah</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Viral Photos">Foto Viral</b><span data-en="75 Ready-to-Use AI Photo Prompts — Keep Your Face Recognizable">75 Prompt Foto AI Siap Pakai — Tetap Mirip Wajah</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="row" data-type="foto" data-search="foto grinch natal christmas viral selfie" href="https://promptgratisai.blogspot.com/2026/12/foto-grinch-ai-viral-natal-2026.html" target="_blank" rel="noopener">
+            <a class="row" data-type="foto" data-search="foto grinch natal christmas viral selfie grinch christmas viral selfie photo" href="https://promptgratisai.blogspot.com/2026/12/foto-grinch-ai-viral-natal-2026.html" target="_blank" rel="noopener">
               <span class="no">20</span>
-              <span class="t"><b>Foto Grinch AI Viral Natal 2026</b><span>5 Prompt Selfie Bareng Grinch</span></span>
-              <span class="tag">Foto</span>
+              <span class="t"><b data-en="Viral AI Grinch Christmas 2026 Photos">Foto Grinch AI Viral Natal 2026</b><span data-en="5 Prompts for Selfies with the Grinch">5 Prompt Selfie Bareng Grinch</span></span>
+              <span class="tag" data-en="Photo">Foto</span>
               <span class="arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
             </a>
-            <p class="empty" id="catalog-empty">Tidak ada artikel yang cocok. Coba kata kunci lain, atau <a href="https://promptgratisai.blogspot.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">jelajahi langsung di blog</a>.</p>
+            <p class="empty" id="catalog-empty"><span data-i18n="emptyText">Tidak ada artikel yang cocok. Coba kata kunci lain, atau</span> <a href="https://promptgratisai.blogspot.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600" data-i18n="emptyLink">jelajahi langsung di blog</a>.</p>
           </div>
         </div>
       </section>
@@ -532,24 +549,24 @@
       <section id="cara-pakai" aria-labelledby="cara-h">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="cara-h">Cara pakai</h2>
-            <p>Formatnya sama di semua artikel, jadi sekali paham, seterusnya tinggal salin.</p>
+            <h2 id="cara-h" data-i18n="howTitle">Cara pakai</h2>
+            <p data-i18n="howDesc">Formatnya sama di semua artikel, jadi sekali paham, seterusnya tinggal salin.</p>
           </div>
           <div class="steps">
             <div class="step">
               <span class="n">01</span>
-              <h3>Pilih artikel sesuai kebutuhan</h3>
-              <p>Buka kategori yang kamu perlukan dari indeks di atas — misalnya Foto Produk &amp; Iklan untuk jualan, atau Foto Profil &amp; Selfie AI untuk foto profil baru. Setiap artikel berisi kumpulan prompt satu tema.</p>
+              <h3 data-i18n="step1T">Pilih artikel sesuai kebutuhan</h3>
+              <p data-i18n="step1P">Buka kategori yang kamu perlukan dari indeks di atas — misalnya Foto Produk &amp; Iklan untuk jualan, atau Foto Profil &amp; Selfie AI untuk foto profil baru. Setiap artikel berisi kumpulan prompt satu tema.</p>
             </div>
             <div class="step">
               <span class="n">02</span>
-              <h3>Salin, lalu isi bagian bertanda kurung</h3>
-              <p>Tekan tombol <strong>Salin Prompt</strong> di artikel. Bagian seperti <code>[KOTA]</code>, <code>[LOKASI]</code>, atau <code>[WARNA UTAMA]</code> memang sengaja dikosongkan — ganti dengan detailmu sendiri sebelum dipakai.</p>
+              <h3 data-i18n="step2T">Salin, lalu isi bagian bertanda kurung</h3>
+              <p data-i18n-html="step2P">Tekan tombol <strong>Salin Prompt</strong> di artikel. Bagian seperti <code>[KOTA]</code>, <code>[LOKASI]</code>, atau <code>[WARNA UTAMA]</code> memang sengaja dikosongkan — ganti dengan detailmu sendiri sebelum dipakai.</p>
             </div>
             <div class="step">
               <span class="n">03</span>
-              <h3>Tempel ke aplikasi AI, unggah foto, generate</h3>
-              <p>Tempel prompt ke aplikasi AI yang kamu pakai dan unggah foto referensi bila prompt memintanya. Prompt foto di blog ini ditulis dengan instruksi mempertahankan wajah, supaya hasil tetap dikenali sebagai kamu.</p>
+              <h3 data-i18n="step3T">Tempel ke aplikasi AI, unggah foto, generate</h3>
+              <p data-i18n="step3P">Tempel prompt ke aplikasi AI yang kamu pakai dan unggah foto referensi bila prompt memintanya. Prompt foto di blog ini ditulis dengan instruksi mempertahankan wajah, supaya hasil tetap dikenali sebagai kamu.</p>
             </div>
           </div>
         </div>
@@ -561,32 +578,32 @@
       <section id="faq" aria-labelledby="faq-h">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="faq-h">Tanya jawab</h2>
+            <h2 id="faq-h" data-i18n="faqTitle">Tanya jawab</h2>
           </div>
           <div class="faq">
             <details>
-              <summary>Apakah semua prompt benar-benar gratis?
+              <summary><span data-i18n="faq1Q">Apakah semua prompt benar-benar gratis?</span>
                 <svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               </summary>
-              <p class="a">Ya. Semua artikel di <a href="https://promptgratisai.blogspot.com" target="_blank" rel="noopener">promptgratisai.blogspot.com</a> bisa dibaca penuh dan setiap prompt bisa disalin tanpa biaya, tanpa membuat akun, dan tanpa berlangganan.</p>
+              <p class="a" data-i18n-html="faq1A">Ya. Semua artikel di <a href="https://promptgratisai.blogspot.com" target="_blank" rel="noopener">promptgratisai.blogspot.com</a> bisa dibaca penuh dan setiap prompt bisa disalin tanpa biaya, tanpa membuat akun, dan tanpa berlangganan.</p>
             </details>
             <details>
-              <summary>Prompt ini dipakai di aplikasi apa?
+              <summary><span data-i18n="faq2Q">Prompt ini dipakai di aplikasi apa?</span>
                 <svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               </summary>
-              <p class="a">Prompt foto dipakai di generator gambar AI — umumnya dengan mengunggah foto kamu sebagai referensi, lalu menempel promptnya. Prompt video ditulis untuk generator text-to-video seperti Veo, Sora, dan Kling, sesuai yang disebut di artikel Video AI.</p>
+              <p class="a" data-i18n="faq2A">Prompt foto dipakai di generator gambar AI — umumnya dengan mengunggah foto kamu sebagai referensi, lalu menempel promptnya. Prompt video ditulis untuk generator text-to-video seperti Veo, Sora, dan Kling, sesuai yang disebut di artikel Video AI.</p>
             </details>
             <details>
-              <summary>Kenapa ada bagian [KOTA] dan [LOKASI] di dalam prompt?
+              <summary><span data-i18n="faq3Q">Kenapa ada bagian [KOTA] dan [LOKASI] di dalam prompt?</span>
                 <svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               </summary>
-              <p class="a">Itu tempat yang memang harus kamu isi sendiri — nama kotamu, lokasi foto, atau warna busana — supaya hasilnya personal dan tidak generik. Contoh pengisiannya biasanya sudah ditulis di dalam prompt, misalnya “[GAYA BUSANA, mis. kemeja linen krem]”.</p>
+              <p class="a" data-i18n="faq3A">Itu tempat yang memang harus kamu isi sendiri — nama kotamu, lokasi foto, atau warna busana — supaya hasilnya personal dan tidak generik. Contoh pengisiannya biasanya sudah ditulis di dalam prompt, misalnya “[GAYA BUSANA, mis. kemeja linen krem]”.</p>
             </details>
             <details>
-              <summary>Apakah wajah saya akan berubah setelah di-generate?
+              <summary><span data-i18n="faq4Q">Apakah wajah saya akan berubah setelah di-generate?</span>
                 <svg class="plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               </summary>
-              <p class="a">Prompt foto di blog ini dirancang untuk itu: di dalamnya ada instruksi eksplisit agar fitur wajah, bentuk wajah, dan warna kulit dari foto referensi dipertahankan persis sama. Hasil akhir tetap bergantung pada aplikasi AI yang kamu pakai, jadi gunakan foto referensi yang jelas dan terang.</p>
+              <p class="a" data-i18n="faq4A">Prompt foto di blog ini dirancang untuk itu: di dalamnya ada instruksi eksplisit agar fitur wajah, bentuk wajah, dan warna kulit dari foto referensi dipertahankan persis sama. Hasil akhir tetap bergantung pada aplikasi AI yang kamu pakai, jadi gunakan foto referensi yang jelas dan terang.</p>
             </details>
           </div>
         </div>
@@ -596,10 +613,10 @@
       <section style="padding-top:8px" aria-labelledby="cta-h">
         <div class="wrap">
           <div class="cta-band">
-            <h2 id="cta-h">Semua promptnya sudah ditulis. Kamu tinggal <em>menyalin.</em></h2>
-            <p>Mulai dari artikel Foto Viral — kumpulan prompt foto paling lengkap di blog ini — atau telusuri sendiri 20 artikel yang sudah tayang.</p>
+            <h2 id="cta-h" data-i18n-html="ctaTitle">Semua promptnya sudah ditulis. Kamu tinggal <em>menyalin.</em></h2>
+            <p data-i18n="ctaDesc">Mulai dari artikel Foto Viral — kumpulan prompt foto paling lengkap di blog ini — atau telusuri sendiri 20 artikel yang sudah tayang.</p>
             <a class="btn btn-accent" href="https://promptgratisai.blogspot.com" target="_blank" rel="noopener">
-              Ke promptgratisai.blogspot.com
+              <span data-i18n="ctaBtn">Ke promptgratisai.blogspot.com</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
             </a>
           </div>
@@ -612,19 +629,19 @@
         <div class="foot">
           <div>
             <span class="brand">AI Prompt <span>Gratis</span></span>
-            <p>Blog Bahasa Indonesia berisi prompt AI siap salin untuk foto dan video — ditulis jelas, ada cara pakai dan contoh hasil di setiap artikel.</p>
+            <p data-i18n="footDesc">Blog Bahasa Indonesia berisi prompt AI siap salin untuk foto dan video — ditulis jelas, ada cara pakai dan contoh hasil di setiap artikel.</p>
           </div>
-          <nav aria-label="Tautan blog">
-            <a href="https://promptgratisai.blogspot.com" target="_blank" rel="noopener">Beranda Blog</a>
-            <a href="https://promptgratisai.blogspot.com/search/label/Foto%20Viral" target="_blank" rel="noopener">Foto Viral</a>
-            <a href="https://promptgratisai.blogspot.com/search/label/Video%20AI" target="_blank" rel="noopener">Video AI</a>
+          <nav id="footnav" aria-label="Tautan blog">
+            <a href="https://promptgratisai.blogspot.com" target="_blank" rel="noopener" data-i18n="footHome">Beranda Blog</a>
+            <a href="https://promptgratisai.blogspot.com/search/label/Foto%20Viral" target="_blank" rel="noopener" data-i18n="footViral">Foto Viral</a>
+            <a href="https://promptgratisai.blogspot.com/search/label/Video%20AI" target="_blank" rel="noopener" data-i18n="footVideo">Video AI</a>
             <a href="https://promptgratisai.blogspot.com/search/label/Anime%20%26%20Ghibli" target="_blank" rel="noopener">Anime &amp; Ghibli</a>
           </nav>
         </div>
         <div class="foot-base">
           <span>promptgratisai.blogspot.com</span>
           <span>·</span>
-          <span>20 artikel tayang per 8 Desember 2026</span>
+          <span data-i18n="footCount">20 artikel tayang per 8 Desember 2026</span>
         </div>
       </div>
     </footer>
@@ -633,26 +650,124 @@
       (function(){
         "use strict";
 
+        /* ---------- Bahasa: ID (default) / EN ---------- */
+        var I18N = {
+          id: {
+            docTitle: "AI Prompt Gratis — Prompt AI Siap Salin untuk Foto & Video",
+            docDesc: "AI Prompt Gratis — katalog prompt AI Bahasa Indonesia untuk foto dan video. Ditulis jelas, ada cara pakai, tinggal salin. Gratis, tanpa daftar.",
+            navMain: "Navigasi utama", navCatalog: "Katalog", navHow: "Cara Pakai", navFaq: "Tanya Jawab",
+            langGroup: "Bahasa / Language", openBlog: "Buka Blog",
+            eyebrow: "Blog prompt AI · Bahasa Indonesia",
+            heroTitle: "Prompt AI yang dicari orang, tinggal <em>salin.</em>",
+            lede: "Kumpulan prompt siap pakai untuk foto dan video AI — foto viral, produk, anime, sampai video text-to-video. Setiap artikel berisi prompt yang ditulis jelas, lengkap dengan cara pakai dan contoh hasil. Tanpa jargon, tanpa putar-putar.",
+            ctaCatalog: "Lihat Katalog Artikel", ctaViral: "Mulai dari Foto Viral",
+            heroNote: "Semua artikel bisa dibaca dan promptnya disalin tanpa biaya, tanpa membuat akun.",
+            stat1: "artikel tayang per 8 Desember 2026", stat2: "kategori foto & video AI", stat3: "biaya akses — tidak ada paywall",
+            panelLabel: "Pratinjau prompt dari artikel asli", panelTitle: "Pratinjau prompt", panelNote: "Diambil utuh dari artikel aslinya",
+            tabsLabel: "Pilih contoh prompt", tabGrinch: "Foto Grinch", tabViral: "Foto Viral", tabVideo: "Video AI",
+            sourceLabel: "Sumber:", copyBtn: "Salin Prompt", copied: "Tersalin",
+            catalogTitle: "Indeks artikel",
+            catalogDesc: "Seluruh artikel yang sudah tayang di blog, urut dari yang terbaru. Klik judul untuk membuka artikel dan menyalin promptnya.",
+            searchPh: "Cari kategori — misalnya “anime”, “produk”, “video”…", searchLabel: "Cari artikel",
+            chipsLabel: "Saring berdasarkan tipe", filterAll: "Semua", filterPhoto: "Foto", filterVideo: "Video",
+            emptyText: "Tidak ada artikel yang cocok. Coba kata kunci lain, atau", emptyLink: "jelajahi langsung di blog",
+            showing: function(v, n){ return "Menampilkan " + v + " dari " + n + " artikel"; },
+            howTitle: "Cara pakai", howDesc: "Formatnya sama di semua artikel, jadi sekali paham, seterusnya tinggal salin.",
+            step1T: "Pilih artikel sesuai kebutuhan",
+            step1P: "Buka kategori yang kamu perlukan dari indeks di atas — misalnya Foto Produk & Iklan untuk jualan, atau Foto Profil & Selfie AI untuk foto profil baru. Setiap artikel berisi kumpulan prompt satu tema.",
+            step2T: "Salin, lalu isi bagian bertanda kurung",
+            step2P: "Tekan tombol <strong>Salin Prompt</strong> di artikel. Bagian seperti <code>[KOTA]</code>, <code>[LOKASI]</code>, atau <code>[WARNA UTAMA]</code> memang sengaja dikosongkan — ganti dengan detailmu sendiri sebelum dipakai.",
+            step3T: "Tempel ke aplikasi AI, unggah foto, generate",
+            step3P: "Tempel prompt ke aplikasi AI yang kamu pakai dan unggah foto referensi bila prompt memintanya. Prompt foto di blog ini ditulis dengan instruksi mempertahankan wajah, supaya hasil tetap dikenali sebagai kamu.",
+            faqTitle: "Tanya jawab",
+            faq1Q: "Apakah semua prompt benar-benar gratis?",
+            faq1A: "Ya. Semua artikel di <a href=\"https://promptgratisai.blogspot.com\" target=\"_blank\" rel=\"noopener\">promptgratisai.blogspot.com</a> bisa dibaca penuh dan setiap prompt bisa disalin tanpa biaya, tanpa membuat akun, dan tanpa berlangganan.",
+            faq2Q: "Prompt ini dipakai di aplikasi apa?",
+            faq2A: "Prompt foto dipakai di generator gambar AI — umumnya dengan mengunggah foto kamu sebagai referensi, lalu menempel promptnya. Prompt video ditulis untuk generator text-to-video seperti Veo, Sora, dan Kling, sesuai yang disebut di artikel Video AI.",
+            faq3Q: "Kenapa ada bagian [KOTA] dan [LOKASI] di dalam prompt?",
+            faq3A: "Itu tempat yang memang harus kamu isi sendiri — nama kotamu, lokasi foto, atau warna busana — supaya hasilnya personal dan tidak generik. Contoh pengisiannya biasanya sudah ditulis di dalam prompt, misalnya “[GAYA BUSANA, mis. kemeja linen krem]”.",
+            faq4Q: "Apakah wajah saya akan berubah setelah di-generate?",
+            faq4A: "Prompt foto di blog ini dirancang untuk itu: di dalamnya ada instruksi eksplisit agar fitur wajah, bentuk wajah, dan warna kulit dari foto referensi dipertahankan persis sama. Hasil akhir tetap bergantung pada aplikasi AI yang kamu pakai, jadi gunakan foto referensi yang jelas dan terang.",
+            ctaTitle: "Semua promptnya sudah ditulis. Kamu tinggal <em>menyalin.</em>",
+            ctaDesc: "Mulai dari artikel Foto Viral — kumpulan prompt foto paling lengkap di blog ini — atau telusuri sendiri 20 artikel yang sudah tayang.",
+            ctaBtn: "Ke promptgratisai.blogspot.com",
+            footDesc: "Blog Bahasa Indonesia berisi prompt AI siap salin untuk foto dan video — ditulis jelas, ada cara pakai dan contoh hasil di setiap artikel.",
+            footNav: "Tautan blog", footHome: "Beranda Blog", footViral: "Foto Viral", footVideo: "Video AI",
+            footCount: "20 artikel tayang per 8 Desember 2026"
+          },
+          en: {
+            docTitle: "AI Prompt Gratis — Copy-Ready AI Prompts for Photos & Videos",
+            docDesc: "AI Prompt Gratis — a catalog of AI prompts for photos and videos. Clearly written, with step-by-step guides, ready to copy. Free, no sign-up.",
+            navMain: "Main navigation", navCatalog: "Catalog", navHow: "How It Works", navFaq: "FAQ",
+            langGroup: "Language / Bahasa", openBlog: "Open Blog",
+            eyebrow: "AI prompt blog · English & Indonesian",
+            heroTitle: "The AI prompts people actually search for — just <em>copy them.</em>",
+            lede: "A ready-to-use prompt library for AI photos and videos — viral photos, product shots, anime, all the way to text-to-video. Every article contains clearly written prompts, complete with step-by-step instructions and example results. No jargon, no fluff.",
+            ctaCatalog: "Browse the Article Catalog", ctaViral: "Start with Viral Photos",
+            heroNote: "Every article can be read in full and every prompt copied at no cost, with no account required.",
+            stat1: "articles published as of December 8, 2026", stat2: "AI photo & video categories", stat3: "access cost — no paywall",
+            panelLabel: "Prompt preview from the original article", panelTitle: "Prompt preview", panelNote: "Taken verbatim from the original article",
+            tabsLabel: "Choose a sample prompt", tabGrinch: "Grinch Photo", tabViral: "Viral Photo", tabVideo: "AI Video",
+            sourceLabel: "Source:", copyBtn: "Copy Prompt", copied: "Copied",
+            catalogTitle: "Article index",
+            catalogDesc: "Every article published on the blog, newest first. Click a title to open the article and copy its prompts.",
+            searchPh: "Search a category — e.g. “anime”, “product”, “video”…", searchLabel: "Search articles",
+            chipsLabel: "Filter by type", filterAll: "All", filterPhoto: "Photo", filterVideo: "Video",
+            emptyText: "No articles match. Try a different keyword, or", emptyLink: "browse the blog directly",
+            showing: function(v, n){ return "Showing " + v + " of " + n + " articles"; },
+            howTitle: "How it works", howDesc: "The format is the same in every article, so once you get it, everything after is just copy and paste.",
+            step1T: "Pick the article that fits your need",
+            step1P: "Open the category you need from the index above — for example Product & Ad Photos if you sell online, or AI Profile Photos & Selfies for a new profile picture. Each article collects prompts around a single theme.",
+            step2T: "Copy, then fill in the bracketed parts",
+            step2P: "Press the <strong>Copy Prompt</strong> button in the article. Parts like <code>[CITY]</code>, <code>[LOCATION]</code>, or <code>[MAIN COLOR]</code> are intentionally left blank — replace them with your own details before use. (The prompts themselves keep their original bracket labels.)",
+            step3T: "Paste into your AI app, upload a photo, generate",
+            step3P: "Paste the prompt into the AI app you use and upload a reference photo when the prompt asks for one. The photo prompts on this blog are written with face-preservation instructions, so the result still looks like you.",
+            faqTitle: "FAQ",
+            faq1Q: "Are all the prompts really free?",
+            faq1A: "Yes. Every article on <a href=\"https://promptgratisai.blogspot.com\" target=\"_blank\" rel=\"noopener\">promptgratisai.blogspot.com</a> can be read in full and every prompt copied at no cost, with no account and no subscription.",
+            faq2Q: "Which apps do these prompts work with?",
+            faq2A: "The photo prompts work in AI image generators — usually by uploading your photo as a reference, then pasting the prompt. The video prompts are written for text-to-video generators such as Veo, Sora, and Kling, as noted in the AI Video article.",
+            faq3Q: "Why do prompts contain parts like [CITY] and [LOCATION]?",
+            faq3A: "Those are slots you fill in yourself — your city, the photo location, or an outfit color — so the result is personal rather than generic. Example values are usually written right inside the prompt, such as “[OUTFIT STYLE, e.g. cream linen shirt]”.",
+            faq4Q: "Will my face change after generation?",
+            faq4A: "The photo prompts on this blog are designed against that: they include explicit instructions to keep the facial features, face shape, and skin tone from your reference photo exactly the same. The final result still depends on the AI app you use, so pick a clear, well-lit reference photo.",
+            ctaTitle: "Every prompt is already written. All you have to do is <em>copy.</em>",
+            ctaDesc: "Start with the Viral Photos article — the most complete photo prompt collection on this blog — or browse all 20 published articles yourself.",
+            ctaBtn: "Visit promptgratisai.blogspot.com",
+            footDesc: "An Indonesian blog of copy-ready AI prompts for photos and videos — clearly written, with instructions and example results in every article.",
+            footNav: "Blog links", footHome: "Blog Home", footViral: "Viral Photos", footVideo: "AI Video",
+            footCount: "20 articles published as of December 8, 2026"
+          }
+        };
+        var LANG = "id";
+        try { var savedLang = localStorage.getItem("apg-lang"); if (savedLang === "en" || savedLang === "id") LANG = savedLang; } catch(e){}
+
         /* ---------- Pratinjau prompt: data asli dari artikel blog ---------- */
         var PROMPTS = {
           grinch: {
             tab: "tab-grinch",
             title: "Prompt 1 — Selfie bareng Grinch di ruang tamu",
+            titleEn: "Prompt 1 — Selfie with the Grinch in the living room",
             sourceText: "Foto Grinch AI Viral Natal 2026",
+            sourceEn: "Viral AI Grinch Christmas 2026 Photos",
             sourceUrl: "https://promptgratisai.blogspot.com/2026/12/foto-grinch-ai-viral-natal-2026.html",
             text: "Turn this photo into a cozy Christmas living room selfie with the Grinch standing next to me, green fur, red Santa outfit, warm fairy lights, decorated Christmas tree in the background, candid phone selfie style, keep the same face, do not change facial features, natural skin texture, realistic lighting"
           },
           viral: {
             tab: "tab-viral",
             title: "Prompt 1 — Potret Sinematik Golden Hour di Tepi Danau",
+            titleEn: "Prompt 1 — Cinematic Golden-Hour Portrait by the Lake",
             sourceText: "Foto Viral: 75 Prompt Foto AI Siap Pakai",
+            sourceEn: "Viral Photos: 75 Ready-to-Use AI Photo Prompts",
             sourceUrl: "https://promptgratisai.blogspot.com/2026/12/foto-viral-75-prompt.html",
             text: "Ubah foto yang saya unggah menjadi potret sinematik golden hour. Pertahankan wajah dan identitas orang dalam foto referensi persis sama: jangan ubah fitur wajah, bentuk wajah, warna kulit, atau ekspresi dasarnya — wajah harus tetap 100% dikenali sebagai orang yang sama. Latar: tepi danau di [LOKASI], sekitar 20 menit sebelum matahari terbenam, langit jingga lembut. Pencahayaan: cahaya emas hangat dari samping, dengan rim light tipis di tepi rambut dan bahu. Busana: [GAYA BUSANA, mis. kemeja linen krem dan celana chino]. Komposisi: potret dada ke atas, subjek menatap kamera, latar bokeh lembut ala lensa 85mm f/1.8 dengan kedalaman ruang dangkal. Warna hangat dengan kontras lembut, tekstur kulit tetap natural dan detail. Rasio 4:5 vertikal untuk feed Instagram."
           },
           video: {
             tab: "tab-video",
             title: "Prompt 1 — Barista Latte Art dengan Dialog Sapaan",
+            titleEn: "Prompt 1 — Barista Latte Art with a Greeting Line",
             sourceText: "Video AI: 80 Prompt Text-to-Video Veo, Sora & Kling",
+            sourceEn: "AI Video: 80 Text-to-Video Prompts for Veo, Sora & Kling",
             sourceUrl: "https://promptgratisai.blogspot.com/2026/12/video-ai-80-prompt.html",
             text: "Seorang barista di kedai kopi kecil di [KOTA] menuangkan susu ke cangkir hingga membentuk latte art daun, lalu mengangkat cangkir itu ke arah kamera sambil tersenyum dan berkata, \u201CPagi yang baik selalu dimulai dari kopi yang benar.\u201D Kamera perlahan mendekat dari medium shot ke close-up cangkir. Suara: denting sendok di cangkir, desis uap susu, musik akustik pelan, dan obrolan pengunjung yang samar."
           }
@@ -674,10 +789,10 @@
         function renderPrompt(key){
           var p = PROMPTS[key];
           current = key;
-          titleEl.textContent = p.title;
+          titleEl.textContent = LANG === "en" ? p.titleEn : p.title;
           /* Sorot bagian [PLACEHOLDER] agar mudah dikenali */
           textEl.innerHTML = escapeHtml(p.text).replace(/\[[^\]]+\]/g, function(m){ return "<mark>" + m + "</mark>"; });
-          sourceEl.textContent = p.sourceText;
+          sourceEl.textContent = LANG === "en" ? p.sourceEn : p.sourceText;
           sourceEl.setAttribute("href", p.sourceUrl);
           viewEl.setAttribute("aria-labelledby", p.tab);
           viewEl.scrollTop = 0;
@@ -746,7 +861,7 @@
             row.hidden = !show;
             if (show) visible++;
           });
-          metaEl.textContent = "Menampilkan " + visible + " dari " + rows.length + " artikel";
+          metaEl.textContent = I18N[LANG].showing(visible, rows.length);
           emptyEl.classList.toggle("show", visible === 0);
         }
         searchInput.addEventListener("input", applyFilter);
@@ -757,6 +872,54 @@
             applyFilter();
           });
         });
+
+        /* ---------- Ganti bahasa ---------- */
+        /* Simpan judul/deskripsi asli (ID) tiap baris katalog */
+        rows.forEach(function(row){
+          row.querySelectorAll("[data-en]").forEach(function(el){
+            el.setAttribute("data-id", el.textContent);
+          });
+        });
+        var langBtnId = document.getElementById("lang-id");
+        var langBtnEn = document.getElementById("lang-en");
+        var metaDesc = document.getElementById("meta-desc");
+
+        function setLang(lang, save){
+          LANG = lang;
+          var d = I18N[lang];
+          document.documentElement.lang = lang;
+          document.title = d.docTitle;
+          if (metaDesc) metaDesc.setAttribute("content", d.docDesc);
+          document.querySelectorAll("[data-i18n]").forEach(function(el){
+            var k = el.getAttribute("data-i18n");
+            if (d[k] != null && typeof d[k] === "string") el.textContent = d[k];
+          });
+          document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+            var k = el.getAttribute("data-i18n-html");
+            if (d[k] != null && typeof d[k] === "string") el.innerHTML = d[k];
+          });
+          searchInput.setAttribute("placeholder", d.searchPh);
+          searchInput.setAttribute("aria-label", d.searchLabel);
+          document.getElementById("topnav").setAttribute("aria-label", d.navMain);
+          document.getElementById("lang-switch").setAttribute("aria-label", d.langGroup);
+          document.getElementById("panel").setAttribute("aria-label", d.panelLabel);
+          document.getElementById("tabs").setAttribute("aria-label", d.tabsLabel);
+          document.getElementById("chips").setAttribute("aria-label", d.chipsLabel);
+          document.getElementById("footnav").setAttribute("aria-label", d.footNav);
+          rows.forEach(function(row){
+            row.querySelectorAll("[data-en]").forEach(function(el){
+              el.textContent = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-id");
+            });
+          });
+          langBtnId.setAttribute("aria-pressed", lang === "id" ? "true" : "false");
+          langBtnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          renderPrompt(current);
+          applyFilter();
+          if (save){ try { localStorage.setItem("apg-lang", lang); } catch(e){} }
+        }
+        langBtnId.addEventListener("click", function(){ setLang("id", true); });
+        langBtnEn.addEventListener("click", function(){ setLang("en", true); });
+        setLang(LANG, false);
       })();
     </script>
   </body>
